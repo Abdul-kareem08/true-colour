@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        background-color: plum;
+        font-family: Arial, sans-serif;
+        margin: 30px;
+    }
+    h1{
+        text-align: center;
+        color: red;
+    }
+    .quiz-container{
+          background: whitesmoke;
+            padding: 20px;
+            max-width: 700px;
+            margin: auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+
+    }
+    .question{
+        margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: chocolate;
+    }
+    .question p {
+
+        font-weight: bold;
+        
+    }
+    button{
+        background-color: wheat;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover{
+        background-color: aquamarine;
+    }
+    .result{
+        margin: 20px;
+        font-size: 18px;
+        font-weight: bold;
+         
+    }
+    input[type="radio"]:checked {
+    accent-color:blue;
+}
+
+
+</style>
+<body>
+    <h1>BRAIN STORMING</h1>
+    <div class="quiz-container">
+        <form id = "BRAIN">
+        <div class="questions">
+            <p>01.Biology is the study of life</p>
+            <input type="radio" name="q1" value="a"> TRUE<br>
+            <input type="radio" name="q1" value="b"> FALSE<br>
+            <input type="radio" name="q1" value="b"> None of the above<br>
+        </div>
+        <div class="questions">
+            <p>02.The two main branch of biology are zoology and virology</p>
+            <input type="radio" name="q2" value="a"> TRUE<br>
+            <input type="radio" name="q2" value="b"> FALSE<br>
+            <input type="radio" name="q2" value="b"> None of the above<br>
+        </div>
+        <div class="questions">
+            <p>03.The person who study zoology is called botanist</p>
+             <input type="radio" name="q3" value="a"> TRUE<br>
+            <input type="radio" name="q3" value="b"> FALSE<br>
+            <input type="radio" name="q3" value="b"> None of the above<br>
+        </div>
+        <div class="questions">
+            <p>04.Nomeclature refers to the process of naming organism due to their internal and external feature</p>
+            <input type="radio" name="q4" value="a">TRUE<br>
+            <input type="radio" name="q4" value="b"> FALSE<br>
+            <input type="radio" name="q4" value="b"> None of the above<br>
+        </div>
+        <div class="questions">
+            <p>05.There are 9 kingdom of organism</p>
+            <input type="radio" name="q5" value="a">TRUE<br>
+            <input type="radio" name="q5" value="b"> FALSE<br>
+            <input type="radio" name="q5" value="b"> None of the above<br>
+
+            <button type="submit">submit</button>
+            <div class="result" id="result"></div>
+
+
+        </div>
+         
+        </form>
+
+        </div>
+    </div>
+    <script>
+         document.getElementById("BRAIN").addEventListener("submit", function(event) {
+            event.preventDefault();
+             let correctAnswers = {
+                q1: "a",
+                q2: "b",
+                q3: "b",
+                q4: "a",
+                q5: "c"
+             };
+             
+            let score = 0;
+            let total = 05;
+
+            for (let i = 1; i <= total; i++) {
+                let qName = "q" + i;
+                let answer = document.querySelector(`input[name="${qName}"]:checked`);
+                if (answer && answer.value === correctAnswers[qName]) {
+                    score++;
+                }
+            }
+
+            document.getElementById("result").innerHTML = 
+                `You scored ${score} out of ${total}`;
+        });
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
